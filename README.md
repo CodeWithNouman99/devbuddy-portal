@@ -333,10 +333,3 @@ Use an **HTTP Request** node and add the header under *Send Headers*
 (or create a "Header Auth" credential so the secret isn't stored in the node itself).
 Completing a task and saving a question are written to the audit log as
 `bot.task_completed` / `bot.question_saved` (with `user = null`).
-
-### Manager phone numbers
-
-Managers need `managerPhone` for alerts and the weekly report. Set one with the
-`MANAGER_*` variables in `.env` and run `npm run seed` (it creates the manager,
-or just updates the phone if the email already exists). Numbers in any format
-(`0300 1234567`, `+92 300 1234567`) are saved as digits, e.g. `923001234567`.
