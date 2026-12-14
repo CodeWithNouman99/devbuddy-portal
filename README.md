@@ -340,12 +340,3 @@ Managers need `managerPhone` for alerts and the weekly report. Set one with the
 `MANAGER_*` variables in `.env` and run `npm run seed` (it creates the manager,
 or just updates the phone if the email already exists). Numbers in any format
 (`0300 1234567`, `+92 300 1234567`) are saved as digits, e.g. `923001234567`.
-
-## Security notes
-
-- Passwords are hashed with bcrypt (the `bcryptjs` package: same algorithm, no native build tools needed on Windows).
-- The login token (JWT) lives in an `httpOnly`, `secure`, `sameSite=strict` cookie. JavaScript in the page can't read it.
-- 5 wrong passwords in a row lock the account for 15 minutes. Each IP is also limited to 10 login attempts per 15 minutes.
-- Every successful login, failed login, attempt on a locked or deactivated account, lockout and logout is written to the `auditlogs` collection, as are user changes and fixed knowledge gaps. Passwords (including temporary ones) are never logged.
-- The Bot API compares the secret with `crypto.timingSafeEqual` (on SHA-256 hashes), so response timing can't leak it. If `N8N_WEBHOOK_SECRET` is empty, every bot request is rejected.
-- In development, Vite forwards `/api` to the server, so the browser sees one site. When deploying, serve the client and API from the same domain (or a subdomain), because `sameSite=strict` cookies are not sent across different sites.
